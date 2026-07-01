@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yt-dlp Web Downloader</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🎬 yt-dlp Web Downloader</h1>
+                <p>Descarga vídeos y audio desde YouTube y plataformas compatibles</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Sección de descarga -->
+            <section class="section download-section">
+                <h2>📥 Nueva Descarga</h2>
+                
+                <form id="downloadForm" class="download-form">
+                    <div class="form-group">
+                        <label for="urlInput">URL del vídeo:</label>
+                        <input 
+                            type="url" 
+                            id="urlInput" 
+                            placeholder="https://www.youtube.com/watch?v=..." 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="formatSelect">Formato:</label>
+                            <select id="formatSelect">
+                                <option value="mp4">MP4 (Vídeo)</option>
+                                <option value="mkv">MKV (Vídeo)</option>
+                                <option value="webm">WebM (Vídeo)</option>
+                                <option value="mp3">MP3 (Audio)</option>
+                                <option value="m4a">M4A (Audio)</option>
+                                <option value="wav">WAV (Audio)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pathInput">Carpeta de descarga:</label>
+                            <div class="path-input-group">
+                                <input 
+                                    type="text" 
+                                    id="pathInput" 
+                                    placeholder="Dejar vacío para raíz"
+                                >
+                                <button type="button" id="browseBtn" class="btn-secondary">Explorar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filenameInput">Nombre del archivo (opcional):</label>
+                        <input 
+                            type="text" 
+                            id="filenameInput" 
+                            placeholder="Dejar vacío para usar título del vídeo"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="downloadBtn">
+                        Iniciar Descarga
+                    </button>
+                </form>
+            </section>
+
+            <!-- Navegador de carpetas modal -->
+            <div id="browserModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Explorador de Carpetas</h3>
+                        <button type="button" class="modal-close" onclick="closeBrowser()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="browser-path" id="browserPath">/</div>
+                        <div class="browser-items" id="browserItems">
+                            <div class="loading">Cargando...</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeBrowser()">Cerrar</button>
+                        <button type="button" class="btn-primary" onclick="selectCurrentPath()">Seleccionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de descargas activas -->
+            <section class="section downloads-section">
+                <h2>📊 Descargas en Progreso</h2>
+                <div id="downloadsList" class="downloads-list">
+                    <div class="empty-state">No hay descargas en progreso</div>
+                </div>
+            </section>
+
+            <!-- Sección de historial -->
+            <section class="section history-section">
+                <h2>📋 Historial de Descargas</h2>
+                <div id="historyList" class="history-list">
+                    <div class="empty-state">No hay historial de descargas</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 yt-dlp Web Downloader • <a href="/docs">API Docs</a></p>
+        </footer>
+    </div>
+
+    <!-- Plantilla para elemento de descarga -->
+    <template id="downloadItemTemplate">
+        <div class="download-item">
+            <div class="download-header">
+                <h4 class="download-title"></h4>
+                <span class="download-status"></span>
+            </div>
+            <div class="download-url"></div>
+            <div class="download-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="progress-text"></div>
+            </div>
+            <div class="download-details">
+                <span class="download-speed"></span>
+                <span class="download-eta"></span>
+            </div>
+            <div class="download-messages"></div>
+        </div>
+    </template>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
